@@ -5,6 +5,18 @@
     ":preserveSemverRanges",
     "helpers:pinGitHubActionDigests"
   ],
+  "postUpdateOptions": [
+    "composerWithAll"
+  ],
+  "lockFileMaintenance": {
+    "description": "Refresh every package in composer.lock, including transitive ones, since the lock file determines what ships in har.phar.",
+    "enabled": true,
+    "automerge": true
+  },
+  "vulnerabilityAlerts": {
+    "description": "Use fix so that release-please cuts a release; chore commits are hidden and do not.",
+    "semanticCommitType": "fix"
+  },
   "customManagers": [
     {
       "customType": "regex",
