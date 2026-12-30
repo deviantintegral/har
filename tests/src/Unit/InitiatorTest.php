@@ -6,10 +6,9 @@ namespace Deviantintegral\Har\Tests\Unit;
 
 use Deviantintegral\Har\Initiator;
 use GuzzleHttp\Psr7\Uri;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-/**
- * @covers \Deviantintegral\Har\Initiator
- */
+#[CoversClass(Initiator::class)]
 class InitiatorTest extends HarTestBase
 {
     public function testInitiatorWithTypeOther(): void

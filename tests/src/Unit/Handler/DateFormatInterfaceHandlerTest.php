@@ -7,11 +7,10 @@ namespace Deviantintegral\Har\Tests\Unit\Handler;
 use Deviantintegral\Har\Handler\DateFormatInterfaceHandler;
 use Deviantintegral\NullDateTime\NullDateTime;
 use JMS\Serializer\GraphNavigatorInterface;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @covers \Deviantintegral\Har\Handler\DateFormatInterfaceHandler
- */
+#[CoversClass(DateFormatInterfaceHandler::class)]
 class DateFormatInterfaceHandlerTest extends TestCase
 {
     private DateFormatInterfaceHandler $handler;

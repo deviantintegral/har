@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace Deviantintegral\Har\Tests\Unit\Adapter\Psr7;
 
+use Deviantintegral\Har\Adapter\Psr7\MessageBase;
 use Deviantintegral\Har\Adapter\Psr7\Response;
 use Deviantintegral\Har\Tests\Unit\HarTestBase;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-/**
- * @covers \Deviantintegral\Har\Adapter\Psr7\Response
- * @covers \Deviantintegral\Har\Adapter\Psr7\MessageBase
- */
+#[CoversClass(Response::class)]
+#[CoversClass(MessageBase::class)]
 class ResponseTest extends HarTestBase
 {
     /**

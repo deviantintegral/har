@@ -5,11 +5,12 @@ declare(strict_types=1);
 namespace Deviantintegral\Har\Tests\Unit;
 
 use Deviantintegral\Har\Content;
+use Deviantintegral\Har\SharedFields\MimeTypeTrait;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\CoversTrait;
 
-/**
- * @covers \Deviantintegral\Har\Content
- * @covers \Deviantintegral\Har\SharedFields\MimeTypeTrait
- */
+#[CoversClass(Content::class)]
+#[CoversTrait(MimeTypeTrait::class)]
 class ContentTest extends HarTestBase
 {
     public function testSerialize(): void

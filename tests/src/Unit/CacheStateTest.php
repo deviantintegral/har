@@ -6,10 +6,9 @@ namespace Deviantintegral\Har\Tests\Unit;
 
 use Deviantintegral\Har\CacheState;
 use Deviantintegral\NullDateTime\ConcreteDateTime;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-/**
- * @covers \Deviantintegral\Har\CacheState
- */
+#[CoversClass(CacheState::class)]
 class CacheStateTest extends HarTestBase
 {
     public function testSerialize(): void

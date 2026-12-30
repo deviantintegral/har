@@ -19,10 +19,9 @@ use Deviantintegral\Har\Request;
 use Deviantintegral\Har\Response;
 use Deviantintegral\Har\Timings;
 use GuzzleHttp\Psr7\Uri;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-/**
- * @covers \Deviantintegral\Har\HarSanitizer
- */
+#[CoversClass(HarSanitizer::class)]
 class HarSanitizerTest extends HarTestBase
 {
     public function testRedactHeaders(): void

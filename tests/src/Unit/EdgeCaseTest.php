@@ -5,23 +5,24 @@ declare(strict_types=1);
 namespace Deviantintegral\Har\Tests\Unit;
 
 use Deviantintegral\Har\Har;
+use Deviantintegral\Har\Repository\HarFileRepository;
 use Deviantintegral\Har\Serializer;
 use JMS\Serializer\Exception\RuntimeException as JMSRuntimeException;
+use PHPUnit\Framework\Attributes\CoversClass;
 
 /**
  * Tests edge cases and error handling for HAR file parsing.
- *
- * @covers \Deviantintegral\Har\Serializer
- * @covers \Deviantintegral\Har\Repository\HarFileRepository
  */
+#[CoversClass(Serializer::class)]
+#[CoversClass(HarFileRepository::class)]
 class EdgeCaseTest extends HarTestBase
 {
     /**
      * Get repository for edge case fixtures.
      */
-    private function getEdgeCaseRepository(): \Deviantintegral\Har\Repository\HarFileRepository
+    private function getEdgeCaseRepository(): HarFileRepository
     {
-        return new \Deviantintegral\Har\Repository\HarFileRepository(__DIR__.'/../../fixtures/edge-cases');
+        return new HarFileRepository(__DIR__.'/../../fixtures/edge-cases');
     }
 
     /**
@@ -151,7 +152,7 @@ class EdgeCaseTest extends HarTestBase
         $emptyFile = $tempDir.'/empty.har';
         file_put_contents($emptyFile, '');
 
-        $repository = new \Deviantintegral\Har\Repository\HarFileRepository($tempDir);
+        $repository = new HarFileRepository($tempDir);
         $this->expectException(\RuntimeException::class);
         try {
             $repository->loadJson('empty.har');
@@ -172,7 +173,7 @@ class EdgeCaseTest extends HarTestBase
         // Write random binary data
         file_put_contents($binaryFile, random_bytes(100));
 
-        $repository = new \Deviantintegral\Har\Repository\HarFileRepository($tempDir);
+        $repository = new HarFileRepository($tempDir);
         $serializer = new Serializer();
 
         $this->expectException(JMSRuntimeException::class);
@@ -248,7 +249,7 @@ class EdgeCaseTest extends HarTestBase
         file_put_contents($largeFile, json_encode($harData));
 
         try {
-            $repository = new \Deviantintegral\Har\Repository\HarFileRepository($tempDir);
+            $repository = new HarFileRepository($tempDir);
             $har = $repository->load('large.har');
 
             $this->assertInstanceOf(Har::class, $har);
@@ -269,7 +270,7 @@ class EdgeCaseTest extends HarTestBase
         $whitespaceFile = $tempDir.'/whitespace.har';
         file_put_contents($whitespaceFile, "   \n\t\r\n   ");
 
-        $repository = new \Deviantintegral\Har\Repository\HarFileRepository($tempDir);
+        $repository = new HarFileRepository($tempDir);
         $serializer = new Serializer();
 
         $this->expectException(JMSRuntimeException::class);

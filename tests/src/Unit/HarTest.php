@@ -8,11 +8,10 @@ use Deviantintegral\Har\Handler\TruncatingDateTimeHandler;
 use Deviantintegral\Har\Har;
 use Deviantintegral\Har\Log;
 use Deviantintegral\Har\Serializer;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 
-/**
- * @covers \Deviantintegral\Har\Har
- */
+#[CoversClass(Har::class)]
 class HarTest extends HarTestBase
 {
     /**

@@ -6,10 +6,9 @@ namespace Deviantintegral\Har\Tests\Unit;
 
 use Deviantintegral\Har\Cookie;
 use Deviantintegral\NullDateTime\NullDateTime;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-/**
- * @covers \Deviantintegral\Har\Cookie
- */
+#[CoversClass(Cookie::class)]
 class CookieTest extends HarTestBase
 {
     public function testSerialize(): void

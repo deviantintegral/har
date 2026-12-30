@@ -38,7 +38,7 @@ class HarRecorderTest extends HarTestBase
         $request = new Request('POST', new Uri('https://example.com/api'), [], 'request body');
         $expectedResponse = new Response(201, ['Content-Type' => 'application/json'], '{"id": 1}');
 
-        $innerClient = $this->createMock(ClientInterface::class);
+        $innerClient = $this->createStub(ClientInterface::class);
         $innerClient->method('sendRequest')->willReturn($expectedResponse);
 
         $recorder = new HarRecorder($innerClient);
@@ -55,7 +55,7 @@ class HarRecorderTest extends HarTestBase
         $request = new Request('POST', $uri, ['Accept' => 'application/json'], 'test body');
         $response = new Response(200);
 
-        $innerClient = $this->createMock(ClientInterface::class);
+        $innerClient = $this->createStub(ClientInterface::class);
         $innerClient->method('sendRequest')->willReturn($response);
 
         $recorder = new HarRecorder($innerClient);
@@ -79,7 +79,7 @@ class HarRecorderTest extends HarTestBase
             'Hello World'
         );
 
-        $innerClient = $this->createMock(ClientInterface::class);
+        $innerClient = $this->createStub(ClientInterface::class);
         $innerClient->method('sendRequest')->willReturn($response);
 
         $recorder = new HarRecorder($innerClient);
@@ -98,7 +98,7 @@ class HarRecorderTest extends HarTestBase
         $request = new Request('GET', new Uri('https://example.com'));
         $response = new Response(200);
 
-        $innerClient = $this->createMock(ClientInterface::class);
+        $innerClient = $this->createStub(ClientInterface::class);
         $innerClient->method('sendRequest')->willReturn($response);
 
         $recorder = new HarRecorder($innerClient);
@@ -124,7 +124,7 @@ class HarRecorderTest extends HarTestBase
         $request = new Request('GET', new Uri('https://example.com'));
         $response = new Response(200);
 
-        $innerClient = $this->createMock(ClientInterface::class);
+        $innerClient = $this->createStub(ClientInterface::class);
         $innerClient->method('sendRequest')->willReturn($response);
 
         $recorder = new HarRecorder($innerClient);
@@ -139,7 +139,7 @@ class HarRecorderTest extends HarTestBase
 
     public function testGetHarWithCustomCreator(): void
     {
-        $innerClient = $this->createMock(ClientInterface::class);
+        $innerClient = $this->createStub(ClientInterface::class);
         $innerClient->method('sendRequest')->willReturn(new Response(200));
 
         $recorder = new HarRecorder($innerClient, 'MyApp', '2.5.0');
@@ -154,7 +154,7 @@ class HarRecorderTest extends HarTestBase
 
     public function testDefaultCreatorValues(): void
     {
-        $innerClient = $this->createMock(ClientInterface::class);
+        $innerClient = $this->createStub(ClientInterface::class);
         $innerClient->method('sendRequest')->willReturn(new Response(200));
 
         $recorder = new HarRecorder($innerClient);
@@ -169,7 +169,7 @@ class HarRecorderTest extends HarTestBase
 
     public function testMultipleRequestsAreRecorded(): void
     {
-        $innerClient = $this->createMock(ClientInterface::class);
+        $innerClient = $this->createStub(ClientInterface::class);
         $innerClient->method('sendRequest')->willReturn(new Response(200));
 
         $recorder = new HarRecorder($innerClient);
@@ -192,7 +192,7 @@ class HarRecorderTest extends HarTestBase
         $request = new Request('POST', $uri, ['Content-Type' => 'application/json'], '{"test": true}');
         $response = new Response(201, ['Content-Type' => 'application/json'], '{"id": 123}');
 
-        $innerClient = $this->createMock(ClientInterface::class);
+        $innerClient = $this->createStub(ClientInterface::class);
         $innerClient->method('sendRequest')->willReturn($response);
 
         $recorder = new HarRecorder($innerClient);
@@ -216,7 +216,7 @@ class HarRecorderTest extends HarTestBase
 
     public function testRecordedEntryHasCacheObject(): void
     {
-        $innerClient = $this->createMock(ClientInterface::class);
+        $innerClient = $this->createStub(ClientInterface::class);
         $innerClient->method('sendRequest')->willReturn(new Response(200));
 
         $recorder = new HarRecorder($innerClient);
@@ -229,7 +229,7 @@ class HarRecorderTest extends HarTestBase
 
     public function testGetHarWithNoEntriesReturnsEmptyHar(): void
     {
-        $innerClient = $this->createMock(ClientInterface::class);
+        $innerClient = $this->createStub(ClientInterface::class);
         $recorder = new HarRecorder($innerClient);
 
         $har = $recorder->getHar();
@@ -243,7 +243,7 @@ class HarRecorderTest extends HarTestBase
     {
         $exception = new class extends \Exception implements \Psr\Http\Client\ClientExceptionInterface {};
 
-        $innerClient = $this->createMock(ClientInterface::class);
+        $innerClient = $this->createStub(ClientInterface::class);
         $innerClient->method('sendRequest')
             ->willThrowException($exception);
 
@@ -257,7 +257,7 @@ class HarRecorderTest extends HarTestBase
     {
         $exception = new class extends \Exception implements \Psr\Http\Client\ClientExceptionInterface {};
 
-        $innerClient = $this->createMock(ClientInterface::class);
+        $innerClient = $this->createStub(ClientInterface::class);
         $innerClient->method('sendRequest')
             ->willThrowException($exception);
 
@@ -274,7 +274,7 @@ class HarRecorderTest extends HarTestBase
 
     public function testResetRemovesAllEntries(): void
     {
-        $innerClient = $this->createMock(ClientInterface::class);
+        $innerClient = $this->createStub(ClientInterface::class);
         $innerClient->method('sendRequest')->willReturn(new Response(200));
 
         $recorder = new HarRecorder($innerClient);

@@ -8,6 +8,8 @@ use Deviantintegral\Har\Command\SplitCommand;
 use Deviantintegral\Har\Serializer;
 use Deviantintegral\Har\Tests\Unit\HarTestBase;
 use Symfony\Component\Console\Command\Command;
+use Symfony\Component\Console\Input\ArrayInput;
+use Symfony\Component\Console\Output\BufferedOutput;
 use Symfony\Component\Console\Tester\CommandTester;
 
 class SplitCommandTest extends HarTestBase
@@ -317,24 +319,27 @@ class SplitCommandTest extends HarTestBase
         // by verifying that multiple distinct progress states are shown
         $harFile = __DIR__.'/../../fixtures/www.softwareishard.com-multiple-entries.har';
 
-        $this->commandTester->execute([
+        // The progress bar skips redraws that come less than 40ms after the last
+        // one, so a fast run would only show the first and last states. Make every
+        // write slower than that so each advance is always drawn.
+        $output = new class extends BufferedOutput {
+            protected function doWrite(string $message, bool $newline): void
+            {
+                parent::doWrite($message, $newline);
+                usleep(50000);
+            }
+        };
+
+        (new SplitCommand())->run(new ArrayInput([
             'har' => $harFile,
             'destination' => $this->tempDir,
-        ]);
+        ]), $output);
 
-        $output = $this->commandTester->getDisplay();
+        preg_match_all('/(\d+)\/11/', $output->fetch(), $matches);
 
-        // Count how many distinct progress states are shown (e.g., "2/11", "5/11")
-        // The progress bar updates on each advance, showing different counts
-        preg_match_all('/(\d+)\/11/', $output, $matches);
-        $progressStates = array_unique($matches[1]);
-
-        // Without progressAdvance(), we'd only see 0/11 and 11/11 (2 states)
-        // With progressAdvance(), we should see multiple intermediate states
-        // Note: The exact number depends on terminal refresh rate, but should be > 2
-        $this->assertGreaterThan(2, \count($progressStates),
-            'Progress bar should show multiple intermediate states when progressAdvance() is called. '.
-            'Found states: '.implode(', ', $progressStates));
+        // Without progressAdvance(), we'd only see 0/11 and 11/11. The bar redraws
+        // every tenth of the total (1.1 steps), so 1/11 is not expected.
+        $this->assertSame([], array_values(array_diff(range(2, 11), $matches[1])));
     }
 
     public function testProgressFinishShowsCompletion(): void

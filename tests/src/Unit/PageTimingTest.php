@@ -5,10 +5,9 @@ declare(strict_types=1);
 namespace Deviantintegral\Har\Tests\Unit;
 
 use Deviantintegral\Har\PageTimings;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-/**
- * @covers \Deviantintegral\Har\PageTimings
- */
+#[CoversClass(PageTimings::class)]
 class PageTimingTest extends HarTestBase
 {
     public function testSerialize(): void
