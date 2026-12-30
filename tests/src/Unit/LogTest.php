@@ -7,10 +7,9 @@ namespace Deviantintegral\Har\Tests\Unit;
 use Deviantintegral\Har\Browser;
 use Deviantintegral\Har\Creator;
 use Deviantintegral\Har\Log;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-/**
- * @covers \Deviantintegral\Har\Log
- */
+#[CoversClass(Log::class)]
 class LogTest extends HarTestBase
 {
     public function testSerialize(): void

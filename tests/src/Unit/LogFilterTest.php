@@ -10,14 +10,13 @@ use Deviantintegral\Har\Log;
 use Deviantintegral\Har\Request;
 use Deviantintegral\Har\Response;
 use GuzzleHttp\Psr7\Uri;
+use PHPUnit\Framework\Attributes\CoversMethod;
 
-/**
- * @covers \Deviantintegral\Har\Log::filterEntriesByUrlPattern
- * @covers \Deviantintegral\Har\Log::filterEntriesByMethod
- * @covers \Deviantintegral\Har\Log::filterEntriesByStatus
- * @covers \Deviantintegral\Har\Log::filterEntriesByDomain
- * @covers \Deviantintegral\Har\Log::filterEntriesByContentType
- */
+#[CoversMethod(Log::class, 'filterEntriesByUrlPattern')]
+#[CoversMethod(Log::class, 'filterEntriesByMethod')]
+#[CoversMethod(Log::class, 'filterEntriesByStatus')]
+#[CoversMethod(Log::class, 'filterEntriesByDomain')]
+#[CoversMethod(Log::class, 'filterEntriesByContentType')]
 class LogFilterTest extends HarTestBase
 {
     public function testFilterEntriesByUrlPatternWithFixture(): void

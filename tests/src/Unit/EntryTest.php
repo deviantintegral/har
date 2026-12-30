@@ -11,10 +11,9 @@ use Deviantintegral\Har\Repository\HarFileRepository;
 use Deviantintegral\Har\Request;
 use Deviantintegral\Har\Response;
 use Deviantintegral\Har\Timings;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-/**
- * @covers \Deviantintegral\Har\Entry
- */
+#[CoversClass(Entry::class)]
 class EntryTest extends HarTestBase
 {
     private HarFileRepository $repository;

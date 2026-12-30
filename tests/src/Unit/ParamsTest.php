@@ -5,12 +5,14 @@ declare(strict_types=1);
 namespace Deviantintegral\Har\Tests\Unit;
 
 use Deviantintegral\Har\Params;
+use Deviantintegral\Har\SharedFields\NameTrait;
+use Deviantintegral\Har\SharedFields\NameValueTrait;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\CoversTrait;
 
-/**
- * @covers \Deviantintegral\Har\Params
- * @covers \Deviantintegral\Har\SharedFields\NameTrait
- * @covers \Deviantintegral\Har\SharedFields\NameValueTrait
- */
+#[CoversClass(Params::class)]
+#[CoversTrait(NameTrait::class)]
+#[CoversTrait(NameValueTrait::class)]
 class ParamsTest extends HarTestBase
 {
     public function testSerialize(): void

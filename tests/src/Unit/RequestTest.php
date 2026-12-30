@@ -9,10 +9,9 @@ use Deviantintegral\Har\Header;
 use Deviantintegral\Har\PostData;
 use Deviantintegral\Har\Request;
 use GuzzleHttp\Psr7\Uri;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-/**
- * @covers \Deviantintegral\Har\Request
- */
+#[CoversClass(Request::class)]
 class RequestTest extends HarTestBase
 {
     public function testSerialize(): void

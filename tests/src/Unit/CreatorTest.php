@@ -5,10 +5,9 @@ declare(strict_types=1);
 namespace Deviantintegral\Har\Tests\Unit;
 
 use Deviantintegral\Har\Creator;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-/**
- * @covers \Deviantintegral\Har\Creator
- */
+#[CoversClass(Creator::class)]
 class CreatorTest extends HarTestBase
 {
     public function testSerialize(): void

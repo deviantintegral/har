@@ -7,10 +7,9 @@ namespace Deviantintegral\Har\Tests\Unit;
 use Deviantintegral\Har\Log;
 use Deviantintegral\Har\Page;
 use Deviantintegral\Har\PageTimings;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-/**
- * @covers \Deviantintegral\Har\Page
- */
+#[CoversClass(Page::class)]
 class PageTest extends HarTestBase
 {
     public function testSerialize(): void

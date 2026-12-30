@@ -5,11 +5,10 @@ declare(strict_types=1);
 namespace Deviantintegral\Har\Tests\Unit\Handler;
 
 use Deviantintegral\Har\Handler\TruncatingDateTimeHandler;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @covers \Deviantintegral\Har\Handler\TruncatingDateTimeHandler
- */
+#[CoversClass(TruncatingDateTimeHandler::class)]
 class TruncatingDateTimeHandlerTest extends TestCase
 {
     private TruncatingDateTimeHandler $handler;

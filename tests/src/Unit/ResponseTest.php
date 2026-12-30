@@ -8,10 +8,9 @@ use Deviantintegral\Har\Content;
 use Deviantintegral\Har\Header;
 use GuzzleHttp\Psr7\Response;
 use GuzzleHttp\Psr7\Uri;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-/**
- * @covers \Deviantintegral\Har\Response
- */
+#[CoversClass(\Deviantintegral\Har\Response::class)]
 class ResponseTest extends HarTestBase
 {
     public function testFromPsr7(): void

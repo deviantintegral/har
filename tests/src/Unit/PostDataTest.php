@@ -6,10 +6,9 @@ namespace Deviantintegral\Har\Tests\Unit;
 
 use Deviantintegral\Har\Params;
 use Deviantintegral\Har\PostData;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-/**
- * @covers \Deviantintegral\Har\PostData
- */
+#[CoversClass(PostData::class)]
 class PostDataTest extends HarTestBase
 {
     public function testSerialize(): void

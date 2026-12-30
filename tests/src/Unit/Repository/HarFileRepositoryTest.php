@@ -7,10 +7,9 @@ namespace Deviantintegral\Har\Tests\Unit\Repository;
 use Deviantintegral\Har\Har;
 use Deviantintegral\Har\Repository\HarFileRepository;
 use Deviantintegral\Har\Tests\Unit\HarTestBase;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-/**
- * @covers \Deviantintegral\Har\Repository\HarFileRepository
- */
+#[CoversClass(HarFileRepository::class)]
 class HarFileRepositoryTest extends HarTestBase
 {
     private HarFileRepository $repository;
