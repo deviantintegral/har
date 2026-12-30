@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.1](https://github.com/deviantintegral/har/compare/v1.3.0...v1.3.1) (2026-12-30)
+
+
+### Bug Fixes
+
+* **deps:** update dependencies bundled in har.phar ([#375](https://github.com/deviantintegral/har/issues/375)) ([f0dbe3d](https://github.com/deviantintegral/har/commit/f0dbe3d2425fdc89b9e58d972a3b9aa6c374b5d3))
+
 ## [1.3.0](https://github.com/deviantintegral/har/compare/v1.2.2...v1.3.0) (2026-08-11)
 
 
