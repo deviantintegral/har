@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.0](https://github.com/deviantintegral/har/compare/v1.3.1...v1.4.0) (2026-12-30)
+
+
+### Features
+
+* drop support for PHP 8.2 ([#377](https://github.com/deviantintegral/har/issues/377)) ([6e5000d](https://github.com/deviantintegral/har/commit/6e5000d28abe5bb19ae09db46bd74ece9ebf8925))
+
 ## [1.3.1](https://github.com/deviantintegral/har/compare/v1.3.0...v1.3.1) (2026-12-30)
 
 
