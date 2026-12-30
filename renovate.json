@@ -74,20 +74,6 @@
         "guzzlehttp/guzzle",
         "guzzlehttp/psr7"
       ]
-    },
-    {
-      "matchCurrentVersion": "8.0",
-      "matchPackageNames": [
-        "php"
-      ],
-      "enabled": false
-    },
-    {
-      "matchCurrentVersion": "8.1",
-      "matchPackageNames": [
-        "php"
-      ],
-      "enabled": false
     }
   ]
 }

@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php: ['8.2', '8.3', '8.4', '8.5', '8.6']
+        php: ['8.3', '8.4', '8.5', '8.6']
 
     steps:
       - name: Checkout code
@@ -43,7 +43,7 @@ jobs:
           restore-keys: ${{ runner.os }}-composer-
 
       # composer.lock is resolved against the lowest supported PHP (config.platform),
-      # so an unmodified update would pin every matrix entry to 8.2-compatible
+      # so an unmodified update would pin every matrix entry to 8.3-compatible
       # versions and never exercise the upper half of our constraints -- symfony/console
       # ^8 needs PHP 8.4. Drop the override so each PHP tests what it would really get.
       - name: Install dependencies
@@ -87,7 +87,7 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # v2
         with:
-          php-version: '8.2'
+          php-version: '8.3'
           tools: composer:v2
 
       - name: Get composer cache directory
@@ -118,7 +118,7 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # v2
         with:
-          php-version: '8.2'
+          php-version: '8.3'
           tools: composer:v2
 
       - name: Get composer cache directory
@@ -193,7 +193,7 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
         with:
-          php-version: '8.2'
+          php-version: '8.3'
           extensions: json
           tools: composer:v2
 
